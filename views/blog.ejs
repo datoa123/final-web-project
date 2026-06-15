@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Blog | <%= blog.title %></title>
+    <link rel="stylesheet" href="/stylesheets/header.css">
+    <link rel="stylesheet" href="/stylesheets/footer.css">
+    <link rel="stylesheet" href="/stylesheets/blog.css">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sen:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="/images/favicon.svg" type="image/x-icon">
+</head>
+<body>
+<%- include('partials/header', {email: email}); %>
+
+<div class="container blog-details-wrapper">
+    <div class="recent-blogs-wrapper">
+        <h2 class="title">Recent blog posts</h2>
+        <% recentBlogs.forEach((recentBlog) => { %>
+            <div class="recent-blog-item">
+                <figure>
+                    <img src="/images/thumbnails/thumbnail-6.png" alt="Thumbnail">
+                </figure>
+                <div>
+                    <p class="meta"><%= recentBlog.author.email %> • <%= recentBlog.date.getDate() %> <%= recentBlog.date.toLocaleString('default', {month: 'short'}) %> <%= recentBlog.date.getFullYear() %></p>
+                    <div class="blog-title-wrapper">
+                        <a href="/blogs/<%= recentBlog._id %>"><%= recentBlog.title %></a>
+                        <img src="/images/arrow-up-icon.svg" alt="Arrow up icon">
+                    </div>
+                    <p class="description"><%= recentBlog.description %></p>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+
+    <div class="blog-content">
+        <p class="meta"><%= blog.author.email %> • <%= blog.date.getDate() %> <%= blog.date.toLocaleString('default', {month: 'short'}) %> <%= blog.date.getFullYear() %></p>
+        <h1 class="blog-main-title"><%= blog.title %></h1>
+        <p class="blog-description"><%= blog.description %></p>
+        <div class="blog-body"><%= blog.content %></div>
+
+        <section class="newsletter-section">
+            <p class="newsletter-eyebrow">Newletters</p>
+            <h2 class="newsletter-title">Stories and interviews</h2>
+            <p class="newsletter-subtitle">Subscribe to learn about new product features, the latest in technology,<br>solutions, and updates.</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsletter-input" placeholder="Enter your email">
+                <button id="newsletter-btn">Subscribe</button>
+            </div>
+            <p class="newsletter-popup" id="newsletter-popup">You have subscribed!</p>
+            <p class="newsletter-privacy">We care about your data in our <a href="#">privacy policy</a></p>
+        </section>
+    </div>
+</div>
+
+<script>
+    document.getElementById('newsletter-btn').addEventListener('click', function () {
+        const input = document.getElementById('newsletter-input');
+        if (!input.value || !input.value.includes('@')) {
+            input.style.borderColor = 'red';
+            return;
+        }
+        input.style.borderColor = '';
+        const popup = document.getElementById('newsletter-popup');
+        popup.classList.add('show');
+        input.value = '';
+    });
+</script>
+
+<%- include('partials/footer'); %>
+</body>
+</html>

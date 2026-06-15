@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Blog | Newsletter</title>
+    <link rel="stylesheet" href="/stylesheets/header.css">
+    <link rel="stylesheet" href="/stylesheets/footer.css">
+    <link rel="stylesheet" href="/stylesheets/newsletter.css">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sen:wght@400..800&display=swap"
+          rel="stylesheet">
+    <link rel="shortcut icon" href="/images/favicon.svg" type="image/x-icon">
+</head>
+<body>
+<%- include('partials/header', {email: email}); %>
+
+<section class="newsletter-hero">
+    <p class="newsletter">Newletters</p>
+    <h1 class="newsletter-title">Stories and interviews</h1>
+    <p class="newsletter-subtitle">Subscribe to learn about new product features, the latest in technology,<br>solutions,
+        and updates.</p>
+    <div class="newsletter-form">
+        <input type="email" id="newsletter-input" placeholder="Enter your email">
+        <button id="newsletter-btn">Subscribe</button>
+    </div>
+    <p class="newsletter-success" id="newsletter-success">You have subscribed!</p>
+    <p class="newsletter-privacy">We care about your data in our <a href="#">privacy policy</a></p>
+</section>
+
+<section class="container all-blog-posts-wrapper">
+    <h2 class="title">All blog posts</h2>
+    <div class="blogs-grid">
+        <% blogs.forEach((blog) => { %>
+            <div class="standard-card">
+                <figure>
+                    <img src="/images/thumbnails/thumbnail-5.png" alt="Thumbnail">
+                </figure>
+                <div>
+                    <p class="meta"><%= blog.author.email %>
+                        • <%= blog.date.getDate() %> <%= blog.date.toLocaleString('default', {month: 'short'}) %> <%= blog.date.getFullYear() %></p>
+                    <div class="blog-title-wrapper">
+                        <a href="/blogs/<%= blog._id %>"><%= blog.title %></a>
+                        <img src="/images/arrow-up-icon.svg" alt="Arrow up icon">
+                    </div>
+                    <p class="description"><%= blog.description %></p>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</section>
+
+<%- include('partials/footer'); %>
+
+<script>
+    document.getElementById('newsletter-btn').addEventListener('click', function () {
+        const input = document.getElementById('newsletter-input');
+        if (!input.value || !input.value.includes('@')) {
+            input.style.borderColor = 'red';
+            return;
+        }
+        input.style.borderColor = '';
+        document.getElementById('newsletter-success').classList.add('show');
+        input.value = '';
+    });
+</script>
+</body>
+</html>

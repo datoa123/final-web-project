@@ -1,0 +1,37 @@
+{
+  "name": "mziuri-web-g4-2025-26-final",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node ./bin/www",
+    "dev": "nodemon ./bin/www"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "dotenv": "^17.4.2",
+    "ejs": "~2.6.1",
+    "express": "~4.16.1",
+    "express-session": "^1.19.0",
+    "http-errors": "~1.6.3",
+    "minimatch": "^10.2.5",
+    "mongoose": "^9.6.2",
+    "morgan": "~1.9.1",
+    "nodemon": "^3.1.14"
+  },
+  "description": "Design: https://www.figma.com/design/eO1KtU8Aa5WLqM2KHdVSWS/The-Blog---A-Web-Personal-Blog?node-id=614-352&t=nd6itydPT4P5QNrq-1",
+  "main": "app.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nnatroo/mziuri-web-g4-2025-26-final.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nnatroo/mziuri-web-g4-2025-26-final/issues"
+  },
+  "homepage": "https://github.com/nnatroo/mziuri-web-g4-2025-26-final#readme"
+}
